@@ -37,9 +37,9 @@ const isActive = (href: string) =>
       type="button"
       aria-controls="site-nav"
       aria-expanded="false"
+      aria-label="Open menu"
       data-menu-toggle
     >
-      <span class="sr-only" data-menu-label>Open menu</span>
       <Icon name="menu" class="menu-toggle__open" />
       <Icon name="close" class="menu-toggle__close" />
     </button>
@@ -167,7 +167,6 @@ const isActive = (href: string) =>
   const header = document.querySelector<HTMLElement>('[data-header]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const nav = document.querySelector<HTMLElement>('[data-nav]');
-  const label = document.querySelector<HTMLElement>('[data-menu-label]');
   const mq = window.matchMedia('(max-width: 960px)');
 
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -181,7 +180,7 @@ const isActive = (href: string) =>
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     if (open) nav.querySelector<HTMLElement>('a')?.focus();
   }
 
