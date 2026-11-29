@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="Cleaning Services"
+  description="Residential, deep, move-in/move-out and commercial cleaning services with clear checklists and flexible scheduling. Fictional demo website."
+>
+  <PageHero
+    crumb="Services"
+    eyebrow="Our services"
+    title="Thoughtful cleaning, <em>tailored</em> to your space"
+    lead="Four core services, each with a clear scope and a checklist we customize around your home or business."
+  >
+    <nav class="service-jump" aria-label="Jump to a service">
+      {services.map((s) => (
+        <a href={`#${s.slug}`}><Icon name={s.icon} /> {s.title}</a>
+      ))}
+    </nav>
+  </PageHero>
+
+  <section class="section" aria-label="Service details">
+    <div class="container services-list">
+      {services.map((s, i) => (
+        <article id={s.slug} class:list={['service', { 'service--flip': i % 2 === 1 }]} aria-labelledby={`${s.slug}-title`}>
+          <div class="service__media media" data-reveal>
+            <Photo photo={s.photo} ratio={5 / 4} widths={[480, 720, 1000]} sizes="(min-width: 1024px) 540px, 100vw" />
+            <span class="service__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <div class="service__copy" data-reveal style="--reveal-delay:0.1s">
+            <span class="icon-badge"><Icon name={s.icon} /></span>
+            <h2 id={`${s.slug}-title`}>{s.title}</h2>
+            <p class="lead">{s.description}</p>
+            <div class="service__includes">
+              <h3>What’s included</h3>
+              <ul class="check-list">
+                {s.includes.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <p class="service__ideal"><strong>Ideal for:</strong> {s.idealFor}</p>
+            <a href={`/contact/?service=${s.slug}#quote`} class="btn">
+              Get a Free Quote<span class="sr-only"> for {s.title}</span> <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="addons-title">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow">Good to know</span>
+        <h2 id="addons-title">Every plan is <em>flexible</em></h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card info-card" data-reveal>
+          <span class="icon-badge"><Icon name="calendar" /></span>
+          <h3>Your schedule</h3>
+          <p>Choose weekly, bi-weekly or monthly visits, or book a single clean whenever you need it.</p>
+        </article>
+        <article class="card info-card" data-reveal style="--reveal-delay:0.08s">
+          <span class="icon-badge"><Icon name="list" /></span>
+          <h3>Your checklist</h3>
+          <p>Add or skip tasks — like inside the fridge, laundry folding or extra attention to a home office.</p>
+        </article>
+        <article class="card info-card" data-reveal style="--reveal-delay:0.16s">
+          <span class="icon-badge"><Icon name="leaf" /></span>
+          <h3>Your products</h3>
+          <p>Request fragrance-free or plant-based products, or ask us to use supplies you already have.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand padTop title="Not sure which service you need?" text="Describe your space and we’ll recommend the right fit — the quote is always free." />
+</BaseLayout>
+
+<style>
+  .service-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .service-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--green-900);
+    text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .service-jump a:hover { border-color: var(--green-700); background: var(--green-50); }
+  .service-jump :global(svg) { width: 18px; height: 18px; }
+
+  .services-list { display: grid; gap: clamp(4.5rem, 3rem + 6vw, 8rem); }
+  .service {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1.5rem + 4vw, 5.5rem);
+    align-items: center;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  .service--flip .service__media { order: 2; }
+  .service__media { aspect-ratio: 5 / 4; }
+  .service__index {
+    position: absolute;
+    left: 1.25rem; top: 1rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--white);
+    text-shadow: 0 2px 20px rgb(0 0 0 / 0.35);
+  }
+  .service__copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .service__includes {
+    width: 100%;
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--green-50);
+    border-radius: var(--radius);
+  }
+  .service__includes h3 {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-800);
+  }
+  .service__ideal { font-size: var(--fs-sm); }
+  .service__ideal strong { color: var(--green-950); }
+
+  .info-card { display: grid; gap: 0.9rem; align-content: start; }
+
+  @media (max-width: 900px) {
+    .service { grid-template-columns: 1fr; }
+    .service--flip .service__media { order: 0; }
+  }
+</style>

@@ -1,0 +1,272 @@
+---
+/**
+ * Quote request form.
+ *
+ * DEMO MODE (default): when PUBLIC_FORM_ENDPOINT is not set, the form validates
+ * input in the browser and shows a confirmation that clearly states nothing was sent.
+ *
+ * LIVE MODE: set PUBLIC_FORM_ENDPOINT (e.g. https://formspree.io/f/xxxx) at build time
+ * and the form POSTs the fields as FormData to that endpoint.
+ */
+import Icon from './Icon.astro';
+import { services } from '../data/services';
+import { formEndpoint } from '../data/site';
+
+const isDemo = !formEndpoint;
+---
+
+<form
+  class="quote-form"
+  id="quote-form"
+  method="post"
+  action={formEndpoint || undefined}
+  novalidate
+  data-quote-form
+  data-endpoint={formEndpoint}
+  aria-describedby="form-mode-note"
+>
+  <div class="quote-form__head">
+    <h2 id="quote-form-title">Request a free quote</h2>
+    {isDemo ? (
+      <p id="form-mode-note" class="demo-note"><Icon name="info" class="qf-icon" /> Demo mode: this form doesn’t send or store any data.</p>
+    ) : (
+      <p id="form-mode-note" class="quote-form__note">We typically reply within one business day.</p>
+    )}
+  </div>
+
+  <div class="field">
+    <label for="qf-name">Name <span class="req" aria-hidden="true">*</span></label>
+    <input id="qf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="qf-name-error" />
+    <p class="field__error" id="qf-name-error" data-error-for="qf-name"></p>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="qf-email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="qf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="qf-email-error" />
+      <p class="field__error" id="qf-email-error" data-error-for="qf-email"></p>
+    </div>
+    <div class="field">
+      <label for="qf-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+      <input
+        id="qf-phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        inputmode="tel"
+        required
+        placeholder="(555) 555-0123"
+        pattern="[0-9\(\)\+\-\.\s]{10,20}"
+        aria-describedby="qf-phone-error"
+      />
+      <p class="field__error" id="qf-phone-error" data-error-for="qf-phone"></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="qf-service">Service <span class="req" aria-hidden="true">*</span></label>
+    <div class="select-wrap">
+      <select id="qf-service" name="service" required aria-describedby="qf-service-error">
+        <option value="" selected disabled>Select a service…</option>
+        {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+        <option value="not-sure">Not sure yet</option>
+      </select>
+    </div>
+    <p class="field__error" id="qf-service-error" data-error-for="qf-service"></p>
+  </div>
+
+  <!-- Honeypot field to deter spam bots (hidden from people and assistive tech) -->
+  <div class="hp" aria-hidden="true">
+    <label for="qf-company">Company</label>
+    <input id="qf-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="quote-form__legal"><span aria-hidden="true">*</span> Required fields.</p>
+
+  <button type="submit" class="btn btn--block quote-form__submit" data-submit disabled>
+    <span data-submit-label>Submit Request</span>
+    <Icon name="arrow" />
+  </button>
+  <noscript>
+    <p class="quote-form__legal">Please enable JavaScript to use this demo form.</p>
+  </noscript>
+
+  <div class="quote-form__status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
+</form>
+
+<style>
+  .quote-form {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .quote-form__head { display: grid; gap: 0.75rem; justify-items: start; margin-bottom: 0.25rem; }
+  .quote-form__head h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
+  .quote-form :global(.qf-icon) { width: 16px; height: 16px; flex: none; }
+  .quote-form__note { font-size: var(--fs-sm); }
+
+  .field { display: grid; gap: 0.45rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .field label { font-size: var(--fs-sm); font-weight: 600; color: var(--green-950); }
+  .req { color: #a5432a; }
+
+  .field input, .field select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    font-size: 1rem; /* ≥16px prevents iOS zoom on focus */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .field input::placeholder { color: #9aa6a0; }
+  .field input:hover, .field select:hover { border-color: #c9d3ce; }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 4px rgb(36 120 91 / 0.15);
+  }
+  .field [aria-invalid='true'] { border-color: #b4462b; }
+  .field [aria-invalid='true']:focus { box-shadow: 0 0 0 4px rgb(180 70 43 / 0.15); }
+  .field__error { min-height: 0; font-size: var(--fs-xs); font-weight: 500; color: #a5432a; }
+  .field__error:empty { display: none; }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 1.1rem; top: 50%;
+    width: 9px; height: 9px;
+    border-right: 2px solid var(--green-800);
+    border-bottom: 2px solid var(--green-800);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .select-wrap select { padding-right: 2.75rem; cursor: pointer; }
+  .select-wrap select:invalid { color: #8a958f; }
+  .select-wrap select option { color: var(--ink); }
+
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .quote-form__legal { font-size: var(--fs-xs); color: var(--muted); }
+  .quote-form__submit { margin-top: 0.25rem; }
+  .quote-form__submit[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .quote-form__status {
+    display: block;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .quote-form__status[hidden] { display: none; }
+  .quote-form__status.is-success { background: var(--green-50); border: 1px solid var(--green-100); color: var(--green-900); }
+  .quote-form__status.is-error { background: #fdf0ec; border: 1px solid #f3d3c8; color: #8c3520; }
+  .quote-form__status:focus { outline: none; }
+
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+
+  if (form) {
+    const endpoint = form.dataset.endpoint ?? '';
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[required], select[required]'));
+
+    // JS is available: enable the submit button.
+    submit.disabled = false;
+
+    // Pre-select a service from ?service=slug (used by "Get a Free Quote" buttons on the Services page).
+    const preset = new URLSearchParams(window.location.search).get('service');
+    const select = form.querySelector<HTMLSelectElement>('#qf-service');
+    if (preset && select && Array.from(select.options).some((o) => o.value === preset)) select.value = preset;
+
+    const messages: Record<string, (el: HTMLInputElement | HTMLSelectElement) => string> = {
+      'qf-name': (el) => (el.validity.valueMissing ? 'Please enter your name.' : 'Please enter at least 2 characters.'),
+      'qf-email': (el) => (el.validity.valueMissing ? 'Please enter your email address.' : 'Please enter a valid email, like name@example.com.'),
+      'qf-phone': (el) => (el.validity.valueMissing ? 'Please enter your phone number.' : 'Please enter a valid phone number (at least 10 digits).'),
+      'qf-service': () => 'Please choose a service.',
+    };
+
+    function validate(el: HTMLInputElement | HTMLSelectElement): boolean {
+      let valid = el.checkValidity() && el.value.trim().length > 0;
+      if (valid && el.id === 'qf-phone') valid = el.value.replace(/\D/g, '').length >= 10;
+      const err = form!.querySelector<HTMLElement>(`[data-error-for="${el.id}"]`);
+      el.setAttribute('aria-invalid', String(!valid));
+      if (err) err.textContent = valid ? '' : messages[el.id]?.(el) ?? 'Please check this field.';
+      return valid;
+    }
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => { if (el.value) validate(el); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
+      el.addEventListener('change', () => { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
+    });
+
+    function showStatus(type: 'success' | 'error', html: string) {
+      status.className = `quote-form__status is-${type}`;
+      status.innerHTML = html;
+      status.hidden = false;
+      status.focus();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+
+      const results = fields.map(validate);
+      if (results.includes(false)) {
+        fields[results.indexOf(false)].focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // likely a bot
+
+      const name = String(data.get('name') ?? '').trim().split(' ')[0];
+
+      if (!endpoint) {
+        // DEMO MODE — nothing leaves the browser.
+        form.reset();
+        fields.forEach((el) => el.removeAttribute('aria-invalid'));
+        showStatus(
+          'success',
+          `<strong>Thanks${name ? `, ${escapeHtml(name)}` : ''}!</strong> This is a demo, so your request was <strong>not</strong> sent or stored anywhere. On a live site, this is where your confirmation would appear.`,
+        );
+        return;
+      }
+
+      // LIVE MODE — send to the configured form service.
+      submit.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        fields.forEach((el) => el.removeAttribute('aria-invalid'));
+        showStatus('success', `<strong>Thank you${name ? `, ${escapeHtml(name)}` : ''}!</strong> Your request was received. We’ll be in touch soon.`);
+      } catch {
+        showStatus('error', '<strong>Something went wrong.</strong> Your request could not be sent. Please try again in a moment.');
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = 'Submit Request';
+      }
+    });
+
+    function escapeHtml(s: string) {
+      return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+    }
+  }
+</script>

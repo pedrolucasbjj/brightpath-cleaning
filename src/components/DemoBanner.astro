@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="demo-banner" role="note" aria-label="Demo website notice">
+  <div class="container demo-banner__inner">
+    <span class="demo-banner__tag">Demo</span>
+    <p class="demo-banner__long">
+      {site.name} is a <strong>fictional business</strong>. This concept website was designed by
+      {site.agency.name} for portfolio purposes.
+    </p>
+    <p class="demo-banner__short">
+      <strong>Fictional business</strong> · Portfolio demo
+    </p>
+  </div>
+</div>
+
+<style>
+  .demo-banner {
+    background: var(--green-950);
+    color: rgb(228 239 233 / 0.85);
+    font-size: var(--fs-xs);
+  }
+  .demo-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 40px;
+    padding-block: 0.45rem;
+    text-align: center;
+  }
+  .demo-banner p { color: inherit; line-height: 1.4; }
+  .demo-banner strong { color: var(--white); font-weight: 600; }
+  .demo-banner__short { display: none; }
+  @media (max-width: 720px) {
+    .demo-banner__long { display: none; }
+    .demo-banner__short { display: block; }
+  }
+  .demo-banner__tag {
+    flex: none;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--sand);
+    color: var(--green-950);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+  }
+</style>

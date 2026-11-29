@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact & Free Quote"
+  description="Request a free cleaning quote from BrightPath Cleaning Co. Fictional demo website — the form runs in demo mode and contact details are placeholders."
+>
+  <PageHero
+    crumb="Contact"
+    eyebrow="Contact"
+    title="Let’s get your space <em>sparkling</em>"
+    lead="Tell us what you need and we’ll follow up with a clear, no-obligation quote."
+  />
+
+  <section class="section contact" aria-label="Quote request and contact details">
+    <div class="container contact__grid">
+      <div class="contact__form" id="quote" data-reveal>
+        <QuoteForm />
+      </div>
+
+      <aside class="contact__info" aria-labelledby="contact-info-title" data-reveal style="--reveal-delay:0.1s">
+        <div class="contact__info-head">
+          <h2 id="contact-info-title">Other ways to reach us</h2>
+          <p class="demo-note"><Icon name="info" class="c-icon" /> Sample contact details — demonstration only</p>
+        </div>
+
+        <ul class="contact__list">
+          <li>
+            <span class="icon-badge"><Icon name="phone" /></span>
+            <div>
+              <span class="contact__label">Phone <em>(fictional)</em></span>
+              <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="mail" /></span>
+            <div>
+              <span class="contact__label">Email <em>(fictional)</em></span>
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="clock" /></span>
+            <div>
+              <span class="contact__label">Hours</span>
+              <span>{site.contact.hours}</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="map" /></span>
+            <div>
+              <span class="contact__label">Service area</span>
+              <span>{site.contact.serviceArea}</span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="contact__disclaimer">
+          {site.name} is a fictional company created by {site.agency.name} as a portfolio project.
+          The phone number uses the 555-01XX range reserved for fictional use, and the email address
+          uses the reserved <code>.example</code> domain — neither reaches a real person.
+        </p>
+
+        <div class="contact__next">
+          <h3>What happens next?</h3>
+          <ol>
+            <li>We review your request and any details about your space.</li>
+            <li>We reach out to confirm scope and answer questions.</li>
+            <li>You receive a clear quote with available time slots.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { padding-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: clamp(2rem, 1.5rem + 3vw, 5rem);
+    align-items: start;
+  }
+  .contact__form { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+  .contact__info { display: grid; gap: 1.75rem; }
+  .contact__info-head { display: grid; gap: 0.75rem; justify-items: start; }
+  .contact__info-head h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+  .contact :global(.c-icon) { width: 16px; height: 16px; flex: none; }
+
+  .contact__list { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+  .contact__list li { display: flex; align-items: center; gap: 1rem; }
+  .contact__list li > div { display: grid; gap: 0.1rem; min-width: 0; }
+  .contact__label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .contact__label em { font-style: normal; text-transform: none; letter-spacing: 0; color: #7a5a1f; }
+  .contact__list a {
+    font-weight: 600;
+    color: var(--green-900);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border-bottom: 1.5px solid rgb(14 59 44 / 0.2);
+  }
+  .contact__list a:hover { border-color: var(--green-900); }
+
+  .contact__disclaimer {
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    background: var(--sand-soft);
+    font-size: var(--fs-xs);
+    line-height: 1.6;
+  }
+  .contact__disclaimer code { font-size: inherit; }
+
+  .contact__next {
+    display: grid;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--green-900);
+    color: rgb(228 239 233 / 0.85);
+  }
+  .contact__next h3 { color: var(--white); font-size: 1.35rem; }
+  .contact__next ol { padding-left: 1.2rem; display: grid; gap: 0.6rem; font-size: var(--fs-sm); }
+  .contact__next li::marker { color: var(--sand); font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .contact__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { photos } from '../data/images';
+
+interface Props {
+  title?: string;
+  text?: string;
+  /** Add top spacing when the band follows a tinted section */
+  padTop?: boolean;
+}
+const {
+  padTop = false,
+  title = 'Ready for a cleaner, calmer space?',
+  text = 'Tell us a little about your home or workspace and we’ll put together a free, no-obligation quote.',
+} = Astro.props;
+---
+
+<section class:list={['cta-band', { 'cta-band--pad': padTop }]} aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band__card" data-reveal>
+      <div class="cta-band__bg" aria-hidden="true">
+        <Photo photo={photos.livingSoft} ratio={16 / 9} widths={[640, 1200, 1600]} sizes="100vw" alt="" />
+      </div>
+      <div class="cta-band__content">
+        <span class="eyebrow">Free estimate</span>
+        <h2 id="cta-title">{title}</h2>
+        <p>{text}</p>
+        <div class="btn-row">
+          <a href="/contact/#quote" class="btn btn--light">Get a Free Quote <Icon name="arrow" /></a>
+          <a href="/services/" class="btn btn--outline-light">View Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { padding-block: 0 var(--space-section); }
+  .cta-band--pad { padding-top: var(--space-section); }
+  .cta-band__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--green-900);
+    isolation: isolate;
+  }
+  .cta-band__bg { position: absolute; inset: 0; z-index: -1; }
+  .cta-band__bg :global(img) { width: 100%; height: 100%; object-fit: cover; opacity: 0.28; mix-blend-mode: luminosity; }
+  .cta-band__bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, var(--green-950) 15%, rgb(14 59 44 / 0.75) 60%, rgb(14 59 44 / 0.4));
+  }
+  .cta-band__content {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 640px;
+    padding: clamp(2.5rem, 2rem + 4vw, 5.5rem);
+  }
+  .cta-band .eyebrow { color: var(--sand); }
+  .cta-band h2 { color: var(--white); }
+  .cta-band p { color: rgb(228 239 233 / 0.82); font-size: var(--fs-lg); }
+  .cta-band .btn-row { margin-top: 0.5rem; }
+</style>

@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photos } from '../data/images';
+import { differentiators } from '../data/content';
+
+const values = [
+  { title: 'Consistency', text: 'The same plan, the same standard, every single visit.' },
+  { title: 'Respect', text: 'For your home, your belongings, your time and your privacy.' },
+  { title: 'Communication', text: 'Quick replies, clear quotes and honest updates when plans change.' },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="Learn about BrightPath Cleaning Co. — a fictional cleaning company — its approach, differentiators and step-by-step service process. Demo website by LaunchWeb Studio."
+>
+  <PageHero
+    crumb="About"
+    eyebrow="About BrightPath"
+    title="Cleaning built on <em>care</em> and <em>consistency</em>"
+    lead="We believe a clean space should come with peace of mind — clear expectations, dependable visits and people who pay attention to the details."
+  />
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <div class="story__media" data-reveal>
+        <div class="media story__img story__img--a">
+          <Photo photo={photos.glovesHeart} ratio={3 / 4} widths={[360, 600, 800]} sizes="(min-width: 1024px) 300px, 45vw" />
+        </div>
+        <div class="media story__img story__img--b">
+          <Photo photo={photos.stairs} ratio={3 / 4} widths={[360, 600, 800]} sizes="(min-width: 1024px) 300px, 45vw" />
+        </div>
+      </div>
+      <div class="story__copy" data-reveal style="--reveal-delay:0.1s">
+        <span class="eyebrow">Our story</span>
+        <h2 id="story-title">A cleaning company that <em>listens first</em></h2>
+        <p class="lead">
+          BrightPath Cleaning Co. was imagined as the kind of cleaning service people actually look
+          forward to booking — one that’s easy to reach, clear about pricing and reliable from the
+          first visit to the hundredth.
+        </p>
+        <p>
+          We serve both households and small businesses. Families rely on us for recurring upkeep,
+          renters and property managers call us between moves, and offices count on us to keep
+          their spaces welcoming. Different spaces, same philosophy: understand the need, plan the
+          work, and deliver it carefully.
+        </p>
+        <ul class="values">
+          {values.map((v) => (
+            <li>
+              <strong>{v.title}</strong>
+              <span>{v.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="diff-title">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow">What sets us apart</span>
+        <h2 id="diff-title">Our <em>differentiators</em></h2>
+        <p class="lead">No buzzwords — just practical commitments that make every visit easier for you.</p>
+      </div>
+      <div class="grid grid--4">
+        {differentiators.map((d, i) => (
+          <article class="card diff" data-reveal style={`--reveal-delay:${i * 0.08}s`}>
+            <span class="icon-badge"><Icon name={d.icon} /></span>
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="process-title">
+    <div class="container">
+      <div class="process-head" data-reveal>
+        <div class="section-head">
+          <span class="eyebrow">Our process</span>
+          <h2 id="process-title">How we take care of every client</h2>
+          <p class="lead">From your first message to the follow-up after your clean, here’s what to expect.</p>
+        </div>
+        <a href="/contact/#quote" class="btn btn--light">Start with a free quote <Icon name="arrow" /></a>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="commit-title">
+    <div class="container commit">
+      <div class="commit__copy" data-reveal>
+        <span class="eyebrow">Every visit</span>
+        <h2 id="commit-title">What you can expect <em>each time</em></h2>
+        <ul class="check-list">
+          <li>Arrival within the scheduled time window</li>
+          <li>Your personalized checklist followed room by room</li>
+          <li>Special instructions noted and respected</li>
+          <li>A quick summary after the visit</li>
+          <li>Easy ways to request changes for next time</li>
+        </ul>
+      </div>
+      <div class="media commit__media" data-reveal style="--reveal-delay:0.1s">
+        <Photo photo={photos.kitchenWhite} ratio={4 / 3} widths={[480, 720, 1000]} sizes="(min-width: 1024px) 560px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 2rem + 4vw, 6rem);
+    align-items: center;
+  }
+  .story__media { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .story__img { aspect-ratio: 3 / 4; }
+  .story__img--b { margin-top: 3.5rem; }
+  .story__copy { display: grid; gap: 1.25rem; }
+  .values { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: 0.5rem; }
+  .values li {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--sand);
+    background: var(--sand-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .values strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--green-950); }
+  .values span { color: var(--ink-soft); font-size: var(--fs-sm); }
+
+  .diff { display: grid; gap: 0.9rem; align-content: start; }
+  .diff p { font-size: var(--fs-sm); }
+
+  .process-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .process-head .section-head { margin-bottom: 0; }
+
+  .commit {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2.5rem, 2rem + 4vw, 6rem);
+    align-items: center;
+  }
+  .commit__copy { display: grid; gap: 1.5rem; }
+  .commit__media { aspect-ratio: 4 / 3; }
+
+  @media (max-width: 960px) {
+    .story, .commit { grid-template-columns: 1fr; }
+  }
+</style>

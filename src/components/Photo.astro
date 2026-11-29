@@ -1,0 +1,46 @@
+---
+/**
+ * Responsive image backed by the Unsplash CDN.
+ * Generates a srcset so each device downloads only the size it needs,
+ * with explicit width/height to prevent layout shift.
+ */
+import { unsplashUrl, type Photo as PhotoData } from '../data/images';
+
+interface Props {
+  photo: PhotoData;
+  /** Aspect ratio as width / height, e.g. 4/3 */
+  ratio?: number;
+  widths?: number[];
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+  alt?: string;
+}
+
+const {
+  photo,
+  ratio = 4 / 3,
+  widths = [480, 768, 1080, 1440],
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  priority = false,
+  class: className,
+  alt,
+} = Astro.props;
+
+const h = (w: number) => Math.round(w / ratio);
+const srcset = widths.map((w) => `${unsplashUrl(photo.id, w, h(w))} ${w}w`).join(', ');
+const fallbackW = widths[Math.min(1, widths.length - 1)];
+---
+
+<img
+  src={unsplashUrl(photo.id, fallbackW, h(fallbackW))}
+  srcset={srcset}
+  sizes={sizes}
+  width={fallbackW}
+  height={h(fallbackW)}
+  alt={alt ?? photo.alt}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  class={className}
+/>

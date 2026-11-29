@@ -1,0 +1,145 @@
+---
+import { site, nav } from '../data/site';
+import { services } from '../data/services';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo light />
+        <p>
+          A fictional cleaning company created to showcase a modern, conversion-focused small-business
+          website.
+        </p>
+        <span class="site-footer__demo">
+          <Icon name="info" /> Demo project — not a real business
+        </span>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="site-footer__title">Explore</h2>
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__title">Services</h2>
+        <ul>
+          {services.map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="site-footer__title">Contact <span class="site-footer__badge">Sample</span></h2>
+        <ul class="site-footer__contact">
+          <li>
+            <Icon name="phone" />
+            <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
+          </li>
+          <li>
+            <Icon name="mail" />
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          </li>
+          <li>
+            <Icon name="clock" />
+            <span>{site.contact.hours}</span>
+          </li>
+        </ul>
+        <p class="site-footer__fine">
+          Placeholder contact details for demonstration only. The phone number uses the reserved
+          555-01XX range and the email uses the reserved <code>.example</code> domain.
+        </p>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {site.name} — fictional demo. Designed &amp; built by {site.agency.name}.</p>
+      <p>Photography via <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--green-950);
+    color: rgb(228 239 233 / 0.72);
+    padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem) 2rem;
+    font-size: var(--fs-sm);
+  }
+  .site-footer p { color: inherit; }
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1.4fr 0.8fr 1fr 1.3fr;
+  }
+  .site-footer__brand { display: grid; gap: 1.25rem; align-content: start; max-width: 340px; }
+  .site-footer__demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgb(200 169 116 / 0.45);
+    border-radius: 999px;
+    color: var(--sand);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+  .site-footer__demo :global(svg) { width: 16px; height: 16px; }
+
+  .site-footer__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .site-footer__badge {
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: rgb(200 169 116 / 0.2);
+    color: var(--sand);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+  .site-footer ul { list-style: none; padding: 0; display: grid; gap: 0.65rem; }
+  .site-footer a { text-decoration: none; transition: color 0.2s; }
+  .site-footer a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+
+  .site-footer__contact li { display: flex; align-items: flex-start; gap: 0.65rem; }
+  .site-footer__contact :global(svg) { width: 18px; height: 18px; flex: none; margin-top: 0.2rem; color: var(--sand); }
+  .site-footer__contact a { overflow-wrap: anywhere; }
+  .site-footer__fine { margin-top: 1rem; font-size: var(--fs-xs); line-height: 1.55; opacity: 0.7; }
+  .site-footer__fine code { font-size: inherit; }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: var(--fs-xs);
+  }
+  .site-footer__bottom a { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 960px) {
+    .site-footer__grid { grid-template-columns: 1fr 1fr; }
+    .site-footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .site-footer__grid { grid-template-columns: 1fr; }
+  }
+</style>

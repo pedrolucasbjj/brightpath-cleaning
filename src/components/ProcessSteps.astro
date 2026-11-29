@@ -1,0 +1,43 @@
+---
+import { processSteps } from '../data/content';
+---
+
+<ol class="process">
+  {processSteps.map((step, i) => (
+    <li class="process__step" data-reveal style={`--reveal-delay:${i * 0.1}s`}>
+      <span class="process__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3><span class="sr-only">Step {i + 1}: </span>{step.title}</h3>
+      <p>{step.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .process {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    counter-reset: step;
+  }
+  .process__step {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-top: 2rem;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .process__num {
+    font-family: var(--font-display);
+    font-size: 3.2rem;
+    line-height: 1;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+  }
+  @media (max-width: 820px) {
+    .process { grid-template-columns: 1fr; }
+  }
+</style>

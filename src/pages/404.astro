@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The page you’re looking for doesn’t exist." noindex>
+  <section class="section nf">
+    <div class="container nf__inner">
+      <span class="nf__code" aria-hidden="true">404</span>
+      <h1>This page has been <em>swept away.</em></h1>
+      <p class="lead">The page you’re looking for doesn’t exist or may have moved.</p>
+      <div class="btn-row">
+        <a href="/" class="btn">Back to Home <Icon name="arrow" /></a>
+        <a href="/contact/#quote" class="btn btn--ghost">Get a Free Quote</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf__inner { display: grid; gap: 1.25rem; justify-items: center; text-align: center; max-width: 720px; }
+  .nf__code {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(5rem, 3rem + 10vw, 10rem);
+    line-height: 1;
+    color: var(--green-100);
+  }
+  .nf h1 { font-size: clamp(2rem, 1.5rem + 2.5vw, 3.4rem); }
+  .nf .btn-row { justify-content: center; margin-top: 0.5rem; }
+</style>

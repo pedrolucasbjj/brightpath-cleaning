@@ -1,0 +1,40 @@
+---
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+
+<span class:list={['logo', { 'logo--light': light }]}>
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect width="40" height="40" rx="12" fill="currentColor" />
+    <path d="M10 27c5-1 9-5 11-11 1.5 5 4.5 8.5 9 10" fill="none" stroke="#c8a974" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M27.5 9.5v5M25 12h5" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">BrightPath</span>
+    <span class="logo__sub">Cleaning Co.</span>
+  </span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--green-900); }
+  .logo__mark { width: 40px; height: 40px; flex: none; }
+  .logo__text { display: grid; line-height: 1; }
+  .logo__name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--green-950);
+  }
+  .logo__sub {
+    margin-top: 0.25rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .logo--light { color: var(--green-700); }
+  .logo--light .logo__name { color: var(--white); }
+  .logo--light .logo__sub { color: rgb(228 239 233 / 0.65); }
+</style>
