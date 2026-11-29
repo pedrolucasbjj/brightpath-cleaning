@@ -1,6 +1,6 @@
 # BrightPath Cleaning Co. — Site demonstrativo
 
-> **Projeto fictício.** A BrightPath Cleaning Co. não existe. Este site foi criado pela **LaunchWeb Studio** como peça de portfólio. Ele não tem avaliações, certificações nem prêmios inventados, e todos os contatos são placeholders identificados como demonstração.
+> **Projeto fictício.** A BrightPath Cleaning Co. não existe. Este site foi criado pela **UPFOUND STUDIO** como peça de portfólio. Ele não tem avaliações, certificações nem prêmios inventados, e todos os contatos são placeholders identificados como demonstração.
 
 Site institucional estático, responsivo e otimizado para uma empresa de limpeza residencial e comercial nos EUA. Feito com **Astro 7**, CSS moderno sem framework e componentes reutilizáveis. Pronto para o **Cloudflare Pages**.
 
@@ -197,4 +197,4 @@ Para usar um domínio, vá em **Custom domains** no projeto do Pages e atualize 
 ## Créditos
 
 - Fotografias: [Unsplash](https://unsplash.com/license), usadas como imagens de demonstração. Elas não mostram trabalhos reais.
-- Design e desenvolvimento: LaunchWeb Studio.
+- Design e desenvolvimento: UPFOUND STUDIO.

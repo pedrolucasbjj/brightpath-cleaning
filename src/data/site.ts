@@ -1,7 +1,7 @@
 /**
  * Central site configuration.
  * BrightPath Cleaning Co. is a FICTIONAL business created as a demo project
- * by LaunchWeb Studio. All contact details below are placeholders:
+ * by UPFOUND STUDIO. All contact details below are placeholders:
  *  - 555-01XX numbers are reserved for fictional use in North America.
  *  - The `.example` top-level domain is reserved and never resolves.
  */
@@ -10,9 +10,9 @@ export const site = {
   shortName: 'BrightPath',
   tagline: 'Residential & Commercial Cleaning',
   description:
-    'BrightPath Cleaning Co. is a fictional residential and commercial cleaning company — a demo website designed and built by LaunchWeb Studio.',
+    'BrightPath Cleaning Co. is a fictional residential and commercial cleaning company — a demo website designed and built by UPFOUND STUDIO.',
   locale: 'en_US',
-  agency: { name: 'LaunchWeb Studio' },
+  agency: { name: 'UPFOUND STUDIO' },
   isDemo: true,
   contact: {
     // Demo placeholders only — not a real phone number or inbox.

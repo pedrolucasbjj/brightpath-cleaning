@@ -38,7 +38,7 @@ const og = `
   <text x="90" y="410" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-style="italic" fill="#c8a974">without lifting a finger.</text>
   <text x="90" y="480" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#c8d9d0">Residential &amp; Commercial Cleaning</text>
   <rect x="90" y="530" width="372" height="44" rx="22" fill="#c8a974"/>
-  <text x="276" y="559" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08261c">FICTIONAL DEMO · LAUNCHWEB STUDIO</text>
+  <text x="276" y="559" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#08261c">FICTIONAL DEMO · UPFOUND STUDIO</text>
 </svg>`;
 
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(pub('og-image.png'));
